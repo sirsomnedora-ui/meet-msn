@@ -39,7 +39,7 @@ HTML_PAGE = """
     #login-box h2 { margin-top: 0; }
     input, select {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       margin: 8px 0;
       border-radius: 8px;
       border: 1px solid #3e4042;
@@ -67,8 +67,8 @@ HTML_PAGE = """
     #main-app {
       display: none;
       width: 95vw;
-      max-width: 920px;
-      height: 88vh;
+      max-width: 960px;
+      height: 90vh;
       background: #242526;
       border-radius: 16px;
       box-shadow: 0 8px 30px rgba(0,0,0,0.5);
@@ -76,13 +76,14 @@ HTML_PAGE = """
       flex-direction: row;
     }
     .left-panel {
-      width: 340px;
-      padding: 20px;
+      width: 350px;
+      padding: 18px;
       border-right: 1px solid #3e4042;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #202124;
+      overflow-y: auto;
     }
     .online-badge {
       display: inline-block;
@@ -92,30 +93,30 @@ HTML_PAGE = """
       border-radius: 12px;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 10px;
     }
     .act-btn {
-      padding: 12px 8px;
+      padding: 9px 6px;
       border: 1px solid #3e4042;
       border-radius: 10px;
       background: #292a2d;
       color: #e4e6eb;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       transition: 0.15s;
     }
-    .act-btn span.ico { font-size: 26px; }
+    .act-btn span.ico { font-size: 22px; }
     .act-btn:hover { background: #3c4043; border-color: #8ab4f8; transform: translateY(-2px); }
     .act-btn:active { transform: scale(0.96); }
 
@@ -215,9 +216,9 @@ HTML_PAGE = """
       max-width: 85%;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       #main-app { flex-direction: column; height: 96vh; }
-      .left-panel { width: 100%; border-right: none; border-bottom: 1px solid #3e4042; }
+      .left-panel { width: 100%; max-height: 45vh; border-right: none; border-bottom: 1px solid #3e4042; }
       .btn-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
@@ -238,7 +239,7 @@ HTML_PAGE = """
         <h3 id="welcome-title" style="margin: 0 0 6px 0;"></h3>
         <div id="online-count" class="online-badge">1 fő online</div>
 
-        <label style="display:block; font-size:13px; color:#b0b3b8; margin-top:6px;">Kinek küldöd a reakciót?</label>
+        <label style="display:block; font-size:13px; color:#b0b3b8; margin-top:4px;">Kinek küldöd a reakciót?</label>
         <select id="target-select">
           <option value="ALL">Mindenkinek</option>
         </select>
@@ -248,12 +249,16 @@ HTML_PAGE = """
           <button class="act-btn" onclick="sendAct('pat')"><span class="ico">💆‍♂️</span>Buksi simi</button>
           <button class="act-btn" onclick="sendAct('nudge')"><span class="ico">🫨</span>Rezgetés</button>
           <button class="act-btn" onclick="sendAct('coffee')"><span class="ico">☕</span>Kávé meghívás</button>
+          <button class="act-btn" onclick="sendAct('pancake')"><span class="ico">🥞</span>Palacsinta</button>
+          <button class="act-btn" onclick="sendAct('smoke')"><span class="ico">🚬</span>Cigi szünet</button>
+          <button class="act-btn" onclick="sendAct('alcohol')"><span class="ico">🥂</span>Alkohol</button>
+          <button class="act-btn" onclick="sendAct('chill')"><span class="ico">💊</span>Nyugtató</button>
           <button class="act-btn" onclick="sendAct('clap')"><span class="ico">👏</span>Taps / Pacsi</button>
           <button class="act-btn" onclick="sendAct('fire')"><span class="ico">🔥</span>Zseni vagy!</button>
         </div>
       </div>
 
-      <div style="font-size:12px; color:#80868b; text-align:center; margin-top:15px;">
+      <div style="font-size:11.5px; color:#80868b; text-align:center; margin-top:12px;">
         Minden reakció és üzenet közös a szobában.
       </div>
     </div>
@@ -284,18 +289,22 @@ HTML_PAGE = """
           o.type = "triangle"; o.frequency.setValueAtTime(300, c.currentTime); o.frequency.exponentialRampToValueAtTime(55, c.currentTime + 0.25);
           g.gain.setValueAtTime(0.8, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.25);
           o.start(); o.stop(c.currentTime + 0.25);
-        } else if (t === "pat" || t === "coffee") {
-          o.type = "sine"; o.frequency.setValueAtTime(523, c.currentTime); o.frequency.setValueAtTime(659, c.currentTime + 0.12);
-          g.gain.setValueAtTime(0.3, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.4);
-          o.start(); o.stop(c.currentTime + 0.4);
-        } else if (t === "clap" || t === "fire") {
-          o.type = "sine"; o.frequency.setValueAtTime(440, c.currentTime); o.frequency.setValueAtTime(554, c.currentTime + 0.08); o.frequency.setValueAtTime(659, c.currentTime + 0.16);
-          g.gain.setValueAtTime(0.3, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.45);
-          o.start(); o.stop(c.currentTime + 0.45);
-        } else {
+        } else if (t === "nudge") {
           o.type = "sawtooth"; o.frequency.setValueAtTime(140, c.currentTime); o.frequency.linearRampToValueAtTime(90, c.currentTime + 0.5);
           g.gain.setValueAtTime(0.4, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.5);
           o.start(); o.stop(c.currentTime + 0.5);
+        } else if (t === "chill" || t === "smoke") {
+          o.type = "sine"; o.frequency.setValueAtTime(392, c.currentTime); o.frequency.exponentialRampToValueAtTime(261, c.currentTime + 0.55);
+          g.gain.setValueAtTime(0.28, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.55);
+          o.start(); o.stop(c.currentTime + 0.55);
+        } else if (t === "alcohol" || t === "clap" || t === "fire") {
+          o.type = "sine"; o.frequency.setValueAtTime(523, c.currentTime); o.frequency.setValueAtTime(659, c.currentTime + 0.08); o.frequency.setValueAtTime(784, c.currentTime + 0.16);
+          g.gain.setValueAtTime(0.3, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.45);
+          o.start(); o.stop(c.currentTime + 0.45);
+        } else {
+          o.type = "sine"; o.frequency.setValueAtTime(523, c.currentTime); o.frequency.setValueAtTime(659, c.currentTime + 0.12);
+          g.gain.setValueAtTime(0.3, c.currentTime); g.gain.exponentialRampToValueAtTime(0.01, c.currentTime + 0.4);
+          o.start(); o.stop(c.currentTime + 0.4);
         }
       } catch(e) {}
     }
@@ -344,6 +353,26 @@ HTML_PAGE = """
         logText = `☕ ${snd} meghívta ${tgt} kollégát egy virtuális kávéra!`;
         em.style.transform = "scale(0.5)";
         setTimeout(() => { em.style.transform = "scale(1.25) rotate(-8deg)"; }, 30);
+      } else if (act === "pancake") {
+        em.textContent = "🥞";
+        logText = `🥞 ${snd} megkínálta ${tgt} kollégát egy friss palacsintával!`;
+        em.style.transform = "translateY(-40px) rotate(-180deg) scale(0.6)";
+        setTimeout(() => { em.style.transform = "translateY(0) rotate(0deg) scale(1.3)"; }, 30);
+      } else if (act === "smoke") {
+        em.textContent = "🚬";
+        logText = `🚬 ${snd} elhívta ${tgt} kollégát egy cigi szünetre!`;
+        em.style.transform = "translateX(-30px) scale(0.8)";
+        setTimeout(() => { em.style.transform = "translateX(15px) scale(1.25)"; }, 30);
+      } else if (act === "alcohol") {
+        em.textContent = "🥂";
+        logText = `🥂 ${snd} megkínálta ${tgt} kollégát egy kis lélekerősítővel!`;
+        let t = true; const iv = setInterval(() => { em.style.transform = t ? "rotate(-18deg) scale(1.25)" : "rotate(18deg) scale(1.25)"; t = !t; }, 250);
+        setTimeout(() => clearInterval(iv), 1500);
+      } else if (act === "chill") {
+        em.textContent = "💊";
+        logText = `💊 ${snd} adott egy nyugtatót ${tgt} kollégának!`;
+        em.style.transform = "translateY(-50px) scale(0.7)";
+        setTimeout(() => { em.style.transform = "translateY(10px) scale(1.25)"; }, 30);
       } else if (act === "clap") {
         em.textContent = "👏";
         logText = `👏 ${snd} megtapsolta ${tgt} teljesítményét!`;
@@ -466,7 +495,6 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str, username: str):
                     "sender": username,
                     "target": target
                 }
-                # Mindenki látja a közös falon és a chat naplóban is
                 await broadcast(room_id, event_data)
 
             elif p_type == "chat":
